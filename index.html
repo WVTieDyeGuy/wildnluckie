@@ -1,0 +1,568 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild N' Luckie | Art and So Much More</title>
+  <style>
+    :root {
+      --wv-blue: #002855;
+      --wv-gold: #EAAA00;
+      --gold-light: #FFD54F;
+      --blue-mid: #004B87;
+      --text-dark: #1a1a1a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 20%, #004B87 0%, #002855 40%, #EAAA00 85%, #002855 100%);
+      background-attachment: fixed;
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(0, 40, 85, 0.95);
+      border-bottom: 4px solid var(--wv-gold);
+      padding: 15px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand-top img {
+      height: 85px;
+      width: auto;
+      background: var(--white);
+      padding: 5px;
+      border-radius: 12px;
+      border: 3px solid var(--wv-gold);
+    }
+
+    .brand-title h1 {
+      font-size: 2rem;
+      color: var(--wv-gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .brand-title p {
+      font-size: 0.95rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav button {
+      background: var(--wv-gold);
+      color: var(--wv-blue);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 25px auto;
+      padding: 0 15px 50px;
+    }
+
+    .page-section {
+      display: none;
+      background: rgba(0, 40, 85, 0.92);
+      border: 3px solid var(--wv-gold);
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    h2 {
+      color: var(--wv-gold);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--wv-gold);
+      padding-bottom: 6px;
+    }
+
+    .intro-text {
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: #f0f4f8;
+    }
+
+    .size-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .size-btn {
+      background: transparent;
+      color: var(--wv-gold);
+      border: 2px solid var(--wv-gold);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .size-btn.active, .size-btn:hover {
+      background: var(--wv-gold);
+      color: var(--wv-blue);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid var(--wv-gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-placeholder {
+      background: linear-gradient(135deg, #002855, #EAAA00);
+      color: var(--white);
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .card-body {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h3 {
+      color: var(--wv-blue);
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--wv-blue);
+      color: var(--wv-gold);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #004B87;
+      margin: 10px 0;
+    }
+
+    .action-btn {
+      background: var(--wv-blue);
+      color: var(--wv-gold);
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    .action-btn:hover {
+      background: var(--wv-gold);
+      color: var(--wv-blue);
+    }
+
+    .show-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 5px solid var(--wv-gold);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .show-item h3 {
+      color: var(--wv-gold);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 600px;
+    }
+
+    label {
+      font-weight: bold;
+      color: var(--wv-gold);
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid var(--wv-gold);
+      font-size: 1rem;
+    }
+
+    .submit-btn {
+      background: var(--wv-gold);
+      color: var(--wv-blue);
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-top">
+      <img src="logo.png" alt="Wild N' Luckie Logo" />
+      <div class="brand-title">
+        <h1>Wild N' Luckie</h1>
+        <p>Art and So Much More • Proudly Made in West Virginia</p>
+      </div>
+    </div>
+    <nav>
+      <button class="active" onclick="showPage('tiedye', this)">Tie-Dye Shop</button>
+      <button onclick="showPage('shows', this)">Upcoming Shows & Treats</button>
+      <button onclick="showPage('caricatures', this)">Caricatures & Contact</button>
+      <button onclick="showPage('laser', this)">Laser Engraver</button>
+      <button onclick="showPage('meta', this)">Meta Glasses Journey</button>
+      <button onclick="showPage('custom', this)">Custom Requests</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tiedye" class="page-section active">
+      <h2>Pre-Made Tie-Dye Shirts</h2>
+      <p class="intro-text">Click a shirt size below to see examples of hand-dyed shirts currently ready for sale!</p>
+
+      <div class="size-bar">
+        <button class="size-btn active" onclick="filterSize('ALL', this)">All Sizes</button>
+        <button class="size-btn" onclick="filterSize('Youth', this)">Youth</button>
+        <button class="size-btn" onclick="filterSize('Small', this)">Small</button>
+        <button class="size-btn" onclick="filterSize('Medium', this)">Medium</button>
+        <button class="size-btn" onclick="filterSize('Large', this)">Large</button>
+        <button class="size-btn" onclick="filterSize('XL', this)">XL</button>
+        <button class="size-btn" onclick="filterSize('2XL+', this)">2XL / 3XL</button>
+      </div>
+
+      <div class="grid" id="shirt-grid">
+        <div class="card shirt-card" data-size="Small">
+          <div class="card-img-placeholder">Photo: WV Blue & Gold Spiral (Small)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: Small</span>
+              <h3>Mountaineer Gold Swirl</h3>
+              <p>100% cotton pre-shrunk tee dyed in deep navy and gold.</p>
+            </div>
+            <div>
+              <div class="price">$25.00</div>
+              <button class="action-btn" onclick="orderItem('Mountaineer Gold Swirl - Small')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shirt-card" data-size="Medium">
+          <div class="card-img-placeholder">Photo: Electric Blue Geode (Medium)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: Medium</span>
+              <h3>Appalachian Geode Tee</h3>
+              <p>Hand-tied geode rings in royal blue, navy, and bright gold.</p>
+            </div>
+            <div>
+              <div class="price">$25.00</div>
+              <button class="action-btn" onclick="orderItem('Appalachian Geode Tee - Medium')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shirt-card" data-size="Large">
+          <div class="card-img-placeholder">Photo: Classic Crumple Wash (Large)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: Large</span>
+              <h3>Wild & Wonderful Crumple</h3>
+              <p>Bold ice-dyed pattern with rich gold and blue bursts.</p>
+            </div>
+            <div>
+              <div class="price">$25.00</div>
+              <button class="action-btn" onclick="orderItem('Wild & Wonderful Crumple - Large')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shirt-card" data-size="XL">
+          <div class="card-img-placeholder">Photo: Festival V-Stripe (XL)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: XL</span>
+              <h3>Country Roads V-Stripe</h3>
+              <p>Vibrant chevron stripes made for game days and festivals.</p>
+            </div>
+            <div>
+              <div class="price">$25.00</div>
+              <button class="action-btn" onclick="orderItem('Country Roads V-Stripe - XL')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shirt-card" data-size="2XL+">
+          <div class="card-img-placeholder">Photo: Galaxy Blue & Gold (2XL)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: 2XL+</span>
+              <h3>Starry Night WV Dye</h3>
+              <p>Deep midnight blue background with golden nebula swirls.</p>
+            </div>
+            <div>
+              <div class="price">$28.00</div>
+              <button class="action-btn" onclick="orderItem('Starry Night WV Dye - 2XL')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shirt-card" data-size="Youth">
+          <div class="card-img-placeholder">Photo: Youth Rainbow & Gold (Youth M)</div>
+          <div class="card-body">
+            <div>
+              <span class="badge">Size: Youth</span>
+              <h3>Little Critter Tie-Dye</h3>
+              <p>Bright, kid-friendly swirl pattern. Soft and durable.</p>
+            </div>
+            <div>
+              <div class="price">$18.00</div>
+              <button class="action-btn" onclick="orderItem('Little Critter Tie-Dye - Youth')">Claim This Shirt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shows" class="page-section">
+      <h2>Upcoming Craft & Vendor Shows</h2>
+      <p class="intro-text">Come visit the Wild N' Luckie booth in person! Alongside our tie-dye shirts and art, we bring fresh <strong>Cotton Candy</strong> and can set up our <strong>Mobile S'mores Bar</strong> at select events.</p>
+
+      <div class="show-item">
+        <h3>Spring Craft & Vendor Fair — Bridgeport / Clarksburg, WV</h3>
+        <p><strong>Date:</strong> Saturday, April 18 • 10:00 AM – 4:00 PM</p>
+        <p><strong>Booth Offerings:</strong> Tie-Dye Apparel, Fresh Spun Cotton Candy & Laser Crafts</p>
+      </div>
+
+      <div class="show-item">
+        <h3>Mountain State Summer Festival — Morgantown, WV</h3>
+        <p><strong>Date:</strong> Saturday, May 16 • 11:00 AM – 6:00 PM</p>
+        <p><strong>Booth Offerings:</strong> Tie-Dye Shirts, Live Caricatures & Mobile S'mores Bar</p>
+      </div>
+
+      <div class="show-item">
+        <h3>Want Wild N' Luckie at Your Event?</h3>
+        <p>Hosting a festival, birthday party, or community market? Reach out on our Custom Requests page to book our booth, cotton candy machine, or mobile s'mores bar!</p>
+      </div>
+    </section>
+
+    <section id="caricatures" class="page-section">
+      <h2>Caricature Drawings & Contact Info</h2>
+      <p class="intro-text">Custom hand-drawn caricatures from your favorite photos or live at events! Great for gifts, family portraits, and pet drawings.</p>
+
+      <div class="grid" style="margin-bottom: 25px;">
+        <div class="card">
+          <div class="card-img-placeholder">Caricature Example 1</div>
+          <div class="card-body">
+            <h3>Single Person / Pet Caricature</h3>
+            <p>Black & white ink or full color digital/paper drawing.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-placeholder">Caricature Example 2</div>
+          <div class="card-body">
+            <h3>Couples & Family Caricatures</h3>
+            <p>Fun custom themes, hobbies, and WV sports gear included.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-item">
+        <h3>Direct Contact Information</h3>
+        <p><strong>Email:</strong> wildnluckie@example.com</p>
+        <p><strong>Phone / Text:</strong> (304) 555-0199</p>
+        <p><strong>Facebook / Instagram:</strong> @WildNLuckie</p>
+        <p><strong>Location:</strong> Based in North Central West Virginia</p>
+      </div>
+    </section>
+
+    <section id="laser" class="page-section">
+      <h2>Laser Engraver Projects</h2>
+      <p class="intro-text">Precision laser-cut and engraved creations made in our WV workshop—from custom wood signs to personalized gifts.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-img-placeholder">Photo: Engraved Wood Sign</div>
+          <div class="card-body">
+            <h3>Custom Wood Signs & Plaques</h3>
+            <p>Personalized family name signs, cabin decor, and WV cutouts.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-placeholder">Photo: Engraved Tumblers & Keychains</div>
+          <div class="card-body">
+            <h3>Keychains, Patches & Gifts</h3>
+            <p>Custom leatherette hat patches, coasters, and acrylic ornaments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="meta" class="page-section">
+      <h2>My Journey Through Meta Glasses</h2>
+      <p class="intro-text">Follow along from my point of view! Watch first-person clips of dye days, setting up at craft shows, spinning cotton candy, and running the laser engraver.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-img-placeholder">Video Clip 1: Dyeing a WV Batch</div>
+          <div class="card-body">
+            <h3>POV: Folding & Dyeing Blue & Gold Tees</h3>
+            <p>Watch how our signature spiral patterns come together in real time.</p>
+            <a href="#" class="action-btn" target="_blank">Watch Video</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-img-placeholder">Video Clip 2: Craft Show Setup</div>
+          <div class="card-body">
+            <h3>POV: Vendor Booth & Cotton Candy Prep</h3>
+            <p>Behind the scenes setting up the tent at a West Virginia craft fair.</p>
+            <a href="#" class="action-btn" target="_blank">Watch Video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="custom" class="page-section">
+      <h2>Custom Orders & Event Requests</h2>
+      <p class="intro-text">Want a specific shirt size/color, a custom caricature, a laser-engraved gift, or our cotton candy & s'mores bar at your event? Send your request below!</p>
+
+      <form action="mailto:wildnluckie@example.com" method="post" enctype="text/plain">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="Name" required placeholder="Enter your name" />
+
+        <label for="contact">Your Email or Phone Number</label>
+        <input type="text" id="contact" name="Contact" required placeholder="How should we reach you?" />
+
+        <label for="category">What are you interested in?</label>
+        <select id="category" name="Category">
+          <option value="Pre-Made Tie-Dye Shirt">Claim a Pre-Made Tie-Dye Shirt</option>
+          <option value="Custom Tie-Dye Order">Custom Tie-Dye Shirt Order</option>
+          <option value="Caricature Drawing">Custom Caricature Drawing</option>
+          <option value="Laser Engraver Project">Custom Laser Engraver Project</option>
+          <option value="Event Booking (Cotton Candy / S'mores Bar)">Book Cotton Candy / Mobile S'mores Bar</option>
+        </select>
+
+        <label for="details">Tell us what you'd like (Sizes, Colors, Dates, or Ideas)</label>
+        <textarea id="details" name="Details" rows="5" required placeholder="Describe your custom request..."></textarea>
+
+        <button type="submit" class="submit-btn">Send Request to Wild N' Luckie</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Wild N' Luckie — Art and So Much More • West Virginia</p>
+  </footer>
+
+  <script>
+    function showPage(pageId, btnElement) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+    }
+
+    function filterSize(size, btnElement) {
+      document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      document.querySelectorAll('.shirt-card').forEach(card => {
+        if (size === 'ALL' || card.getAttribute('data-size') === size) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function orderItem(itemName) {
+      const customBtn = document.querySelectorAll('nav button')[5];
+      showPage('custom', customBtn);
+      document.getElementById('category').value = 'Pre-Made Tie-Dye Shirt';
+      document.getElementById('details').value = 'Hi! I would like to claim: ' + itemName;
+    }
+  </script>
+</body>
+</html>
